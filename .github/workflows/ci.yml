@@ -1,5 +1,5 @@
 name: ci
-on: 
+on:
   push:
     branches: [main]
 jobs:
@@ -7,6 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t portfolio-site:ci . 
-
-      
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: hussainy/portfolio-site:${{ github.sha }}
